@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Painel Rapha Capital</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<header><img src="img/logo.svg" alt="Rapha Capital"><span>Candidaturas</span><button id="sair" hidden>Sair</button></header>
+
+<form id="entrar" hidden>
+  <h1>Área privada</h1>
+  <label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required>
+  <label for="senha">Palavra-passe</label><input id="senha" type="password" autocomplete="current-password" required>
+  <button type="submit" class="primary">Entrar</button>
+  <p id="erro" role="alert"></p>
+</form>
+
+<main id="painel" hidden>
+  <p class="demo" id="demo" hidden>Demonstração: os registos abaixo são exemplos inventados. O painel real liga-se à base de dados.</p>
+  <div class="bar">
+    <label>Programa<select id="f-programa"><option value="">Todos</option><option value="private">Private Capital</option><option value="start">Capital Start</option></select></label>
+    <label>Estado<select id="f-estado"><option value="">Todos</option><option value="recebida">Recebida</option><option value="em_analise">Em análise</option><option value="aprovada">Aprovada</option><option value="recusada">Recusada</option></select></label>
+    <label>Procurar<input id="f-texto" type="search" placeholder="Nome, e-mail ou telefone"></label>
+    <button id="actualizar">Actualizar</button>
+    <button id="csv">Exportar CSV</button>
+  </div>
+  <p id="resumo" role="status"></p>
+  <div class="cols">
+    <ul id="lista"></ul>
+    <section id="ficha" aria-live="polite"><p class="vazio">Escolha uma candidatura.</p></section>
+  </div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
